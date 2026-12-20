@@ -1,6 +1,6 @@
-# Sales Overview
+# HR Team Overview
 
-A local, interactive sales dashboard for exploring revenue, order volume, profitability, and sales mix. It uses Streamlit for the app, pandas for data validation and calculations, and Plotly for interactive charts.
+A local, interactive HR dashboard for exploring headcount, attrition, tenure, salary, and performance. It uses Streamlit for the app, pandas for data validation and calculations, and Plotly for interactive charts.
 
 ## Run locally
 
@@ -9,30 +9,34 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The dashboard opens with example data so you can explore it immediately. Select **Upload CSV** in the sidebar to use a company export. Download `sales_template.csv` from the sidebar for the expected column names and example rows.
+The dashboard opens with example employee data so you can explore it immediately. Select **Upload CSV** in the sidebar to use a company export. Download `hr_template.csv` from the sidebar for the expected column names and example rows.
 
 ## CSV format
 
-The file must have one row per order line and these columns:
+The file must have one row per employee and these columns:
 
 | Column | Meaning |
 | --- | --- |
-| `order_id` | Order identifier; repeated across an order's line items is expected |
-| `order_date` | Date the order was recorded |
-| `product` | Product name |
-| `category` | Product category |
-| `region` | Sales region |
-| `salesperson` | Person responsible for the sale |
-| `net_sales` | Sales amount for the line |
-| `line_cost` | Cost for the line |
+| `employee_id` | Unique employee identifier |
+| `employee_name` | Employee name |
+| `department` | Department |
+| `role` | Job title or role |
+| `location` | Work location |
+| `hire_date` | Date the employee was hired |
+| `status` | `Active` or `Inactive` |
+| `employment_type` | For example, `Full-time` or `Contract` |
+| `salary` | Annual salary in the file's currency units |
+| `performance_rating` | Numeric rating from 1 to 5 |
 
-Column names are case-insensitive and surrounding spaces are ignored. Dates must be parseable, and `net_sales` and `line_cost` must be numeric and nonnegative. Missing category, product, region, or salesperson values are grouped as **Unspecified**. Rows with missing order IDs, invalid dates, or invalid amounts are rejected with their CSV row numbers.
+Column names are case-insensitive and surrounding spaces are ignored. Dates must be parseable, salary must be numeric and nonnegative, and performance ratings must be from 1 to 5. Missing text values are grouped as **Unspecified**. Rows with missing employee IDs, invalid dates, invalid salary or rating values, or unsupported statuses are rejected with their CSV row numbers.
 
 ## Metric assumptions
 
-- Net sales is the sum of `net_sales`; it is shown in the uploaded file's currency units without conversion.
-- Orders counts distinct `order_id` values, so multiple line items in one order count once.
-- Profit is the sum of `net_sales - line_cost`; margin is profit divided by net sales. Margin displays as unavailable when net sales are zero.
-- The first version assumes rows represent completed sales and `net_sales` already reflects discounts. Tax, shipping, refunds, and cancellations are not adjusted separately.
+- Active headcount counts rows whose status is `Active`.
+- Departures counts rows whose status is `Inactive`.
+- Attrition is departures divided by all employees in the filtered table.
+- Average tenure is calculated for active employees using the current date.
+- Average salary is calculated for active employees and shown in the uploaded file's currency units without conversion.
+- The dashboard does not infer employee exits, leave reasons, or compensation changes from the source data.
 
-Confirm these assumptions against your company's reporting rules before using the dashboard for financial reporting.
+Confirm these assumptions against your company's HR reporting rules before using the dashboard for workforce reporting.

@@ -1,0 +1,19 @@
+employee_id,employee_name,department,role,location,hire_date,status,employment_type,salary,performance_rating
+EMP-001,Aisha Khan,Engineering,Software Engineer,Hyderabad,2021-03-15,Active,Full-time,92000,4.5
+EMP-002,Daniel Brooks,Engineering,Engineering Manager,New York,2018-06-04,Active,Full-time,138000,4.8
+EMP-003,Mei Lin,Design,Product Designer,San Francisco,2022-09-12,Active,Full-time,105000,4.2
+EMP-004,Carlos Rivera,Sales,Account Executive,Chicago,2020-01-20,Active,Full-time,88000,4.0
+EMP-005,Sofia Martinez,Marketing,Marketing Specialist,Remote,2023-02-06,Active,Full-time,76000,3.8
+EMP-006,Noah Williams,Finance,Financial Analyst,New York,2021-11-08,Active,Full-time,85000,4.1
+EMP-007,Olivia Chen,People Operations,HR Business Partner,San Francisco,2019-08-19,Active,Full-time,98000,4.6
+EMP-008,Ethan Patel,Engineering,DevOps Engineer,Hyderabad,2022-04-25,Active,Full-time,112000,4.3
+EMP-009,Amara Okafor,Sales,Sales Manager,Chicago,2017-10-09,Active,Full-time,121000,4.7
+EMP-010,Lucas Silva,Customer Success,Customer Success Manager,Remote,2023-07-17,Active,Full-time,82000,3.9
+EMP-011,Grace Kim,Design,UX Researcher,New York,2020-05-11,Active,Full-time,99000,4.4
+EMP-012,Henry Davis,Finance,Controller,Chicago,2016-12-01,Active,Full-time,132000,4.5
+EMP-013,Lena Fischer,Marketing,Content Strategist,Remote,2024-01-15,Active,Contract,72000,3.7
+EMP-014,Samir Rao,Engineering,QA Engineer,Hyderabad,2023-05-22,Active,Full-time,87000,4.0
+EMP-015,Zoe Turner,People Operations,Recruiter,San Francisco,2022-11-14,Active,Full-time,81000,4.2
+EMP-016,David Lee,Customer Success,Support Specialist,Remote,2021-07-26,Inactive,Full-time,69000,3.5
+EMP-017,Emma Garcia,Sales,Account Executive,Chicago,2022-02-14,Inactive,Full-time,83000,3.6
+EMP-018,Arjun Nair,Engineering,Software Engineer,Hyderabad,2020-09-07,Inactive,Full-time,94000,3.8
